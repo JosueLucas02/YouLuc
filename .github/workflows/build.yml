@@ -15,6 +15,7 @@ jobs:
         run: |
           cat SonaraJL-codigo.zip.part* > SonaraJL-codigo.zip
           unzip -q SonaraJL-codigo.zip
+          if [ -f arreglos.zip ]; then unzip -o -q arreglos.zip -d SonaraJL; fi
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
