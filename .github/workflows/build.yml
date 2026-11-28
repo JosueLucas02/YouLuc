@@ -1,4 +1,4 @@
-name: Compilar YouLuc
+name: Compilar Sonara JL
 
 on:
   push:
@@ -8,30 +8,25 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-
-      - name: Descomprimir código
-        run: unzip -q YouLuc-codigo.zip
-
+      - name: Unir y descomprimir código
+        run: |
+          cat SonaraJL-codigo.zip.part* > SonaraJL-codigo.zip
+          unzip -q SonaraJL-codigo.zip
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 21
-
-      
-
+          java-version: 17
       - uses: gradle/actions/setup-gradle@v4
-
       - name: Compilar APK
-        working-directory: YouLuc
+        working-directory: SonaraJL
         run: |
-          chmod +x ./gradlew
-          ./gradlew assembleUniversalRelease --stacktrace
-
+          chmod +x gradlew
+          ./gradlew :app:assembleProdRelease -Pbitchord.bundleWear=false -Dorg.gradle.workers.max=2 --stacktrace
       - name: Subir APK
         uses: actions/upload-artifact@v4
         with:
-          name: YouLuc-apk
-          path: YouLuc/app/build/outputs/apk/universal/release/*.apk
+          name: SonaraJL-apk
+          path: SonaraJL/app/build/outputs/apk/prod/release/*.apk
